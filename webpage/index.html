@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasaland - Auténtica Comida Asada en Medellín y Miami</title>
+    <meta name="description" content="Brasaland, la mejor cadena de restaurantes de comida asada desde 2008. Auténtica sabor, servicio cálido y cocina rápida en Medellín y Miami.">
+    <meta name="keywords" content="asado, restaurante, comida colombiana, Miami, Medellín">
+    <meta property="og:title" content="Brasaland - Auténtica Comida Asada">
+    <meta property="og:description" content="Disfruta de la mejor comida asada con más de 15 años de tradición">
+    <meta property="og:type" content="business.business">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brasaland: {
+                            red: '#C1272D',
+                            dark: '#1A1A1A',
+                            gold: '#D4AF37'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Brasaland",
+        "image": "https://brasaland.com/logo.png",
+        "description": "Auténtica comida asada desde 2008",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Multiple locations",
+            "addressLocality": "Medellín",
+            "addressRegion": "Antioquia",
+            "postalCode": "050000",
+            "addressCountry": "CO"
+        },
+        "telephone": "+57 1 234 5678",
+        "url": "https://brasaland.com",
+        "servesCuisine": "Colombian",
+        "priceRange": "$$",
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "11:00",
+            "closes": "23:00"
+        }
+    }
+    </script>
+    <style>
+        .btn-reserve {
+            transition: all 0.3s ease;
+        }
+        .btn-reserve:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(193, 39, 45, 0.3);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(193, 39, 45, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231A1A1A" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(193, 39, 45, 0.2);
+        }
+        .error-message {
+            display: none;
+            color: #DC2626;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        .error-message.show {
+            display: block;
+        }
+        .input-error {
+            border-color: #DC2626 !important;
+            background-color: rgba(220, 38, 38, 0.05);
+        }
+        @media (max-width: 768px) {
+            .hero-gradient {
+                min-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation Header -->
+    <header class="fixed top-0 w-full bg-white shadow-md z-50" role="banner">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center" aria-label="Main Navigation">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-brasaland-red rounded-full flex items-center justify-center text-white font-bold text-lg">🔥</div>
+                <span class="font-bold text-xl text-brasaland-dark hidden sm:inline">Brasaland</span>
+            </div>
+            
+            <ul class="hidden md:flex space-x-8 items-center">
+                <li><a href="#nosotros" class="text-gray-700 hover:text-brasaland-red transition">Nosotros</a></li>
+                <li><a href="#caracteristicas" class="text-gray-700 hover:text-brasaland-red transition">Características</a></li>
+                <li><a href="#contacto" class="text-gray-700 hover:text-brasaland-red transition">Contacto</a></li>
+            </ul>
+            
+            <a href="#reserva" class="bg-brasaland-red text-white px-6 py-2 rounded-lg hover:bg-red-700 transition btn-reserve">
+                Reservar
+            </a>
+            
+            <button class="md:hidden text-brasaland-dark" aria-label="Toggle Navigation Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center" id="nosotros" role="region" aria-label="Welcome Section">
+        <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-8 items-center">
+            <div class="text-white">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Auténtica Comida Asada desde 1988
+                </h1>
+                <p class="text-lg md:text-xl text-gray-100 mb-6 leading-relaxed">
+                    Durante más de 15 años hemos mantenido nuestro compromiso con la calidad: sabor consistente en cada ubicación, servicio cálido y una cocina que se mueve rápido.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#reserva" class="bg-brasaland-red text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition btn-reserve text-center">
+                        Haz tu Reserva
+                    </a>
+                    <a href="#caracteristicas" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-brasaland-red transition text-center">
+                        Conoce Más
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <svg class="w-full h-auto" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="200" cy="200" r="180" fill="#D4AF37" opacity="0.1"/>
+                    <circle cx="200" cy="200" r="150" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.3"/>
+                    <text x="200" y="210" font-size="80" font-weight="bold" text-anchor="middle" fill="white">🍖</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50" id="caracteristicas" role="region" aria-label="Features Section">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4 text-brasaland-dark">Por Qué Elegir Brasaland</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+                Tres pilares fundamentales que nos definen y que nos han mantenido como líderes en la industria
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white p-8 rounded-lg shadow-md hover:shadow-lg">
+                    <div class="text-5xl mb-4">🍖</div>
+                    <h3 class="text-2xl font-bold text-brasaland-dark mb-3">Sabor Consistente</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Ya sea en Medellín o Miami, cada plato mantiene el mismo sabor auténtico. Nuestros estándares de calidad son inexibles.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white p-8 rounded-lg shadow-md hover:shadow-lg">
+                    <div class="text-5xl mb-4">❤️</div>
+                    <h3 class="text-2xl font-bold text-brasaland-dark mb-3">Servicio Cálido</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Cada cliente es parte de nuestra familia. Nos importa tu experiencia y queremos que regreses.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white p-8 rounded-lg shadow-md hover:shadow-lg">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-bold text-brasaland-dark mb-3">Cocina Rápida</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        No sacrificamos velocidad por calidad. Tu comida estará lista cuando la necesites, perfecta como siempre.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Stats Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-brasaland-dark text-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold mb-2">15+</div>
+                <p class="text-gray-300">Años de Tradición</p>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">14</div>
+                <p class="text-gray-300">Ubicaciones</p>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">115+</div>
+                <p class="text-gray-300">Colaboradores</p>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">2 Países</div>
+                <p class="text-gray-300">Colombia & USA</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Form Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white" id="reserva" role="region" aria-label="Reservation Form">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4 text-brasaland-dark">Haz tu Reserva</h2>
+            <p class="text-center text-gray-600 mb-10">
+                Completa el formulario para reservar tu mesa. Nos contactaremos dentro de 24 horas para confirmar.
+            </p>
+            
+            <form id="reservationForm" class="bg-gray-50 p-8 rounded-lg shadow-lg" novalidate>
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <!-- Nombre -->
+                    <div>
+                        <label for="nombre" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Nombre Completo <span class="text-brasaland-red" aria-label="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nombre" 
+                            name="nombre" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brasaland-red transition" 
+                            placeholder="Tu nombre"
+                            required
+                            aria-required="true"
+                            aria-describedby="nombre-error"
+                        >
+                        <div id="nombre-error" class="error-message"></div>
+                    </div>
+                    
+                    <!-- Teléfono -->
+                    <div>
+                        <label for="telefono" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Teléfono <span class="text-brasaland-red" aria-label="required">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="telefono" 
+                            name="telefono" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brasaland-red transition" 
+                            placeholder="+57 300 000 0000"
+                            required
+                            aria-required="true"
+                            aria-describedby="telefono-error"
+                        >
+                        <div id="telefono-error" class="error-message"></div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <!-- Número de Personas -->
+                    <div>
+                        <label for="personas" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Número de Personas <span class="text-brasaland-red" aria-label="required">*</span>
+                        </label>
+                        <select 
+                            id="personas" 
+                            name="personas" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brasaland-red transition" 
+                            required
+                            aria-required="true"
+                            aria-describedby="personas-error"
+                        >
+                            <option value="">Selecciona una opción</option>
+                            <option value="1">1 Persona</option>
+                            <option value="2">2 Personas</option>
+                            <option value="3">3 Personas</option>
+                            <option value="4">4 Personas</option>
+                            <option value="5">5 Personas</option>
+                            <option value="6">6 Personas</option>
+                            <option value="7">7 Personas</option>
+                            <option value="8">8 Personas</option>
+                            <option value="9">9 Personas</option>
+                            <option value="10">10+ Personas</option>
+                        </select>
+                        <div id="personas-error" class="error-message"></div>
+                    </div>
+                    
+                    <!-- Ubicación -->
+                    <div>
+                        <label for="ubicacion" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Ubicación <span class="text-brasaland-red" aria-label="required">*</span>
+                        </label>
+                        <select 
+                            id="ubicacion" 
+                            name="ubicacion" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brasaland-red transition" 
+                            required
+                            aria-required="true"
+                            aria-describedby="ubicacion-error"
+                        >
+                            <option value="">Selecciona una ubicación</option>
+                            <option value="medellin-centro">Medellín - Centro</option>
+                            <option value="medellin-norte">Medellín - Zona Norte</option>
+                            <option value="medellin-sur">Medellín - Zona Sur</option>
+                            <option value="bogota">Bogotá</option>
+                            <option value="cali">Cali</option>
+                            <option value="miami">Miami - Florida</option>
+                        </select>
+                        <div id="ubicacion-error" class="error-message"></div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <!-- Fecha -->
+                    <div>
+                        <label for="fecha" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Fecha <span class="text-brasaland-red" aria-label="required">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="fecha" 
+                            name="fecha" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brasaland-red transition" 
+                            required
+                            aria-required="true"
+                            aria-describedby="fecha-error"
+                        >
+                        <div id="fecha-error" class="error-message"></div>
+                    </div>
+                    
+                    <!-- Hora -->
+                    <div>
+                        <label for="hora" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Hora <span class="text-brasaland-red" aria-label="required">*</span>
+                        </label>
+                        <select 
+                            id="hora" 
+                            name="hora" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brasaland-red transition" 
+                            required
+                            aria-required="true"
+                            aria-describedby="hora-error"
+                        >
+                            <option value="">Selecciona una hora</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="13:30">1:30 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="14:30">2:30 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="15:30">3:30 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="16:30">4:30 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                            <option value="17:30">5:30 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="18:30">6:30 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="19:30">7:30 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                            <option value="21:30">9:30 PM</option>
+                            <option value="22:00">10:00 PM</option>
+                            <option value="22:30">10:30 PM</option>
+                        </select>
+                        <div id="hora-error" class="error-message"></div>
+                    </div>
+                </div>
+                
+                <!-- Notas Adicionales -->
+                <div class="mb-6">
+                    <label for="notas" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Notas Adicionales (Opcional)
+                    </label>
+                    <textarea 
+                        id="notas" 
+                        name="notas" 
+                        rows="4" 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brasaland-red transition" 
+                        placeholder="Alergias, preferencias, etc."
+                        aria-describedby="notas-help"
+                    ></textarea>
+                    <p id="notas-help" class="text-sm text-gray-500 mt-1">Cuéntanos cualquier requerimiento especial</p>
+                </div>
+                
+                <!-- Form Validation Message -->
+                <div id="formMessage" class="mb-6 p-4 rounded-lg hidden" role="alert" aria-live="polite"></div>
+                
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    class="w-full bg-brasaland-red text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition btn-reserve"
+                    aria-label="Submit Reservation Form"
+                >
+                    Enviar Reserva
+                </button>
+                
+                <p class="text-sm text-gray-500 text-center mt-4">
+                    Los campos marcados con <span class="text-brasaland-red">*</span> son obligatorios
+                </p>
+            </form>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50" id="contacto" role="region" aria-label="Contact Section">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4 text-brasaland-dark">Contacta con Nosotros</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+                Estamos en Medellín y Miami. ¿Preguntas? Nos encantaría escucharte.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Phone -->
+                <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                    <div class="text-5xl mb-4">📞</div>
+                    <h3 class="text-xl font-bold text-brasaland-dark mb-2">Teléfono</h3>
+                    <p class="text-gray-600">Medellín:</p>
+                    <a href="tel:+5747654321" class="text-brasaland-red font-semibold hover:underline">(+57) 7 6543210</a>
+                    <p class="text-gray-600 mt-4">Miami:</p>
+                    <a href="tel:+13055551234" class="text-brasaland-red font-semibold hover:underline">(+1) 305 555 1234</a>
+                </div>
+                
+                <!-- Email -->
+                <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                    <div class="text-5xl mb-4">✉️</div>
+                    <h3 class="text-xl font-bold text-brasaland-dark mb-2">Email</h3>
+                    <a href="mailto:info@brasaland.com" class="text-brasaland-red font-semibold hover:underline break-all">info@brasaland.com</a>
+                    <p class="text-gray-600 mt-4 text-sm">Respuesta en 24-48 horas</p>
+                </div>
+                
+                <!-- Hours -->
+                <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                    <div class="text-5xl mb-4">🕐</div>
+                    <h3 class="text-xl font-bold text-brasaland-dark mb-2">Horario</h3>
+                    <p class="text-gray-600">Lunes a Domingo</p>
+                    <p class="text-brasaland-red font-semibold">11:00 AM - 11:00 PM</p>
+                    <p class="text-gray-600 text-sm mt-2">Feriados: Consultar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brasaland-dark text-white py-16 px-4 sm:px-6 lg:px-8" role="contentinfo">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-brasaland-red rounded-full flex items-center justify-center text-white font-bold">🔥</div>
+                        <span class="font-bold text-xl">Brasaland</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Auténtica comida asada desde 2008</p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#nosotros" class="hover:text-brasaland-red transition">Nosotros</a></li>
+                        <li><a href="#caracteristicas" class="hover:text-brasaland-red transition">Características</a></li>
+                        <li><a href="#reserva" class="hover:text-brasaland-red transition">Reservar</a></li>
+                        <li><a href="#contacto" class="hover:text-brasaland-red transition">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Locations -->
+                <div>
+                    <h4 class="font-bold mb-4">Ubicaciones</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>Medellín - Antioquia</li>
+                        <li>Bogotá - Cundinamarca</li>
+                        <li>Cali - Valle del Cauca</li>
+                        <li>Miami - Florida, USA</li>
+                    </ul>
+                </div>
+                
+                <!-- Social -->
+                <div>
+                    <h4 class="font-bold mb-4">Síguenos</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" aria-label="Facebook" class="text-gray-300 hover:text-brasaland-red transition">📘</a>
+                        <a href="#" aria-label="Instagram" class="text-gray-300 hover:text-brasaland-red transition">📷</a>
+                        <a href="#" aria-label="Twitter" class="text-gray-300 hover:text-brasaland-red transition">🐦</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8">
+                <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-400">
+                    <p>&copy; 2024 Brasaland. Todos los derechos reservados.</p>
+                    <p class="text-center">
+                        <a href="#" class="hover:text-brasaland-red transition">Política de Privacidad</a> | 
+                        <a href="#" class="hover:text-brasaland-red transition">Términos de Uso</a>
+                    </p>
+                    <p class="text-right">Hecho con ❤️ en Medellín</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Form Validation Script -->
+    <script>
+        const form = document.getElementById('reservationForm');
+        const formMessage = document.getElementById('formMessage');
+
+        // Validation rules
+        const validationRules = {
+            nombre: {
+                validate: (value) => value.trim().length >= 2,
+                message: 'El nombre debe tener al menos 2 caracteres'
+            },
+            telefono: {
+                validate: (value) => /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{3,6}$/im.test(value),
+                message: 'Ingresa un teléfono válido (ej: +57 300 000 0000)'
+            },
+            personas: {
+                validate: (value) => value !== '' && value !== null,
+                message: 'Selecciona el número de personas'
+            },
+            ubicacion: {
+                validate: (value) => value !== '' && value !== null,
+                message: 'Selecciona una ubicación'
+            },
+            fecha: {
+                validate: (value) => {
+                    if (!value) return false;
+                    const selectedDate = new Date(value);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    return selectedDate >= today;
+                },
+                message: 'La fecha debe ser hoy o en el futuro'
+            },
+            hora: {
+                validate: (value) => value !== '' && value !== null,
+                message: 'Selecciona una hora válida (13:00 - 22:30)'
+            }
+        };
+
+        // Validate individual field
+        function validateField(fieldName) {
+            const field = document.getElementById(fieldName);
+            const errorElement = document.getElementById(`${fieldName}-error`);
+            const rule = validationRules[fieldName];
+            
+            if (!rule) return true;
+
+            const isValid = rule.validate(field.value);
+            
+            if (!isValid) {
+                field.classList.add('input-error');
+                errorElement.textContent = rule.message;
+                errorElement.classList.add('show');
+            } else {
+                field.classList.remove('input-error');
+                errorElement.textContent = '';
+                errorElement.classList.remove('show');
+            }
+            
+            return isValid;
+        }
+
+        // Add event listeners for real-time validation
+        Object.keys(validationRules).forEach(fieldName => {
+            const field = document.getElementById(fieldName);
+            if (field) {
+                field.addEventListener('blur', () => validateField(fieldName));
+                field.addEventListener('change', () => validateField(fieldName));
+                field.addEventListener('input', () => {
+                    if (field.classList.contains('input-error')) {
+                        validateField(fieldName);
+                    }
+                });
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous message
+            formMessage.classList.add('hidden');
+            formMessage.className = 'mb-6 p-4 rounded-lg hidden';
+            
+            // Validate all fields
+            let isFormValid = true;
+            Object.keys(validationRules).forEach(fieldName => {
+                if (!validateField(fieldName)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (!isFormValid) {
+                formMessage.textContent = '⚠️ Por favor, completa todos los campos correctamente.';
+                formMessage.className = 'mb-6 p-4 rounded-lg bg-red-100 border border-red-300 text-red-700 flex items-center gap-2';
+                formMessage.classList.remove('hidden');
+                formMessage.setAttribute('role', 'alert');
+                return;
+            }
+
+            // Form is valid - show success message
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            console.log('Reservation Data:', data);
+            
+            formMessage.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <span>✅</span>
+                    <div>
+                        <strong>¡Reserva confirmada!</strong><br>
+                        <small>Nos contactaremos en 24 horas para confirmar los detalles. Gracias por elegir Brasaland.</small>
+                    </div>
+                </div>
+            `;
+            formMessage.className = 'mb-6 p-4 rounded-lg bg-green-100 border border-green-300 text-green-700';
+            formMessage.classList.remove('hidden');
+            formMessage.setAttribute('role', 'status');
+            
+            // Reset form
+            form.reset();
+            
+            // Clear error states
+            Object.keys(validationRules).forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                const errorElement = document.getElementById(`${fieldName}-error`);
+                field.classList.remove('input-error');
+                errorElement.classList.remove('show');
+            });
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
